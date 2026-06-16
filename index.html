@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDQwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMjAgMCA0NDAgNDAwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxkZWZzPgogICAgPGNsaXBQYXRoIGlkPSJnZWFyV2luZG93Ij4KICAgICAgPGNpcmNsZSBjeD0iMjQwIiBjeT0iMjEwIiByPSIxMTgiLz4KICAgIDwvY2xpcFBhdGg+CiAgPC9kZWZzPgoKICA8Y2lyY2xlIGN4PSIyNDAiIGN5PSIyMTAiIHI9IjE5MCIgZmlsbD0iI0Y4RjJFNiIvPgoKICA8ZyBmaWxsPSIjQjU0ODFGIj4KICAgIDxnIGlkPSJ0ZWV0aCI+CiAgICAgIDxyZWN0IHg9IjIyMiIgeT0iMTQiIHdpZHRoPSIzNiIgaGVpZ2h0PSI0NiIgcng9IjQiLz4KICAgIDwvZz4KICAgIDx1c2UgaHJlZj0iI3RlZXRoIiB0cmFuc2Zvcm09InJvdGF0ZSgzMCAyNDAgMjEwKSIvPgogICAgPHVzZSBocmVmPSIjdGVldGgiIHRyYW5zZm9ybT0icm90YXRlKDYwIDI0MCAyMTApIi8+CiAgICA8dXNlIGhyZWY9IiN0ZWV0aCIgdHJhbnNmb3JtPSJyb3RhdGUoOTAgMjQwIDIxMCkiLz4KICAgIDx1c2UgaHJlZj0iI3RlZXRoIiB0cmFuc2Zvcm09InJvdGF0ZSgxMjAgMjQwIDIxMCkiLz4KICAgIDx1c2UgaHJlZj0iI3RlZXRoIiB0cmFuc2Zvcm09InJvdGF0ZSgxNTAgMjQwIDIxMCkiLz4KICAgIDx1c2UgaHJlZj0iI3RlZXRoIiB0cmFuc2Zvcm09InJvdGF0ZSgxODAgMjQwIDIxMCkiLz4KICAgIDx1c2UgaHJlZj0iI3RlZXRoIiB0cmFuc2Zvcm09InJvdGF0ZSgyMTAgMjQwIDIxMCkiLz4KICAgIDx1c2UgaHJlZj0iI3RlZXRoIiB0cmFuc2Zvcm09InJvdGF0ZSgyNDAgMjQwIDIxMCkiLz4KICAgIDx1c2UgaHJlZj0iI3RlZXRoIiB0cmFuc2Zvcm09InJvdGF0ZSgyNzAgMjQwIDIxMCkiLz4KICAgIDx1c2UgaHJlZj0iI3RlZXRoIiB0cmFuc2Zvcm09InJvdGF0ZSgzMDAgMjQwIDIxMCkiLz4KICAgIDx1c2UgaHJlZj0iI3RlZXRoIiB0cmFuc2Zvcm09InJvdGF0ZSgzMzAgMjQwIDIxMCkiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iMjQwIiBjeT0iMjEwIiByPSIxNTAiIGZpbGw9IiNCNTQ4MUYiLz4KICA8Y2lyY2xlIGN4PSIyNDAiIGN5PSIyMTAiIHI9IjEyMiIgZmlsbD0iI0Y4RjJFNiIvPgoKICA8ZyBjbGlwLXBhdGg9InVybCgjZ2VhcldpbmRvdykiPgogICAgPHJlY3QgeD0iMTIyIiB5PSIxMjAiIHdpZHRoPSIyMzYiIGhlaWdodD0iMjAwIiBmaWxsPSIjRjhGMkU2Ii8+CgogICAgPHJlY3QgeD0iMTQyIiB5PSIxNTAiIHdpZHRoPSIzNCIgaGVpZ2h0PSIxMjAiIGZpbGw9IiMyQjI3MjQiLz4KICAgIDxyZWN0IHg9IjE1MCIgeT0iMTYwIiB3aWR0aD0iNyIgaGVpZ2h0PSI5IiBmaWxsPSIjRjhGMkU2Ii8+CiAgICA8cmVjdCB4PSIxNjIiIHk9IjE2MCIgd2lkdGg9IjciIGhlaWdodD0iOSIgZmlsbD0iI0Y4RjJFNiIvPgogICAgPHJlY3QgeD0iMTUwIiB5PSIxNzYiIHdpZHRoPSI3IiBoZWlnaHQ9IjkiIGZpbGw9IiNGOEYyRTYiLz4KICAgIDxyZWN0IHg9IjE2MiIgeT0iMTc2IiB3aWR0aD0iNyIgaGVpZ2h0PSI5IiBmaWxsPSIjRjhGMkU2Ii8+CiAgICA8cmVjdCB4PSIxNTAiIHk9IjE5MiIgd2lkdGg9IjciIGhlaWdodD0iOSIgZmlsbD0iI0Y4RjJFNiIvPgogICAgPHJlY3QgeD0iMTYyIiB5PSIxOTIiIHdpZHRoPSI3IiBoZWlnaHQ9IjkiIGZpbGw9IiNGOEYyRTYiLz4KICAgIDxyZWN0IHg9IjE1MCIgeT0iMjA4IiB3aWR0aD0iNyIgaGVpZ2h0PSI5IiBmaWxsPSIjRjhGMkU2Ii8+CiAgICA8cmVjdCB4PSIxNjIiIHk9IjIwOCIgd2lkdGg9IjciIGhlaWdodD0iOSIgZmlsbD0iI0Y4RjJFNiIvPgoKICAgIDxyZWN0IHg9IjE4NCIgeT0iMTMwIiB3aWR0aD0iMzAiIGhlaWdodD0iMTQwIiBmaWxsPSIjNEE0NTQwIi8+CiAgICA8cmVjdCB4PSIxOTEiIHk9IjE0MCIgd2lkdGg9IjYiIGhlaWdodD0iOCIgZmlsbD0iI0Y4RjJFNiIvPgogICAgPHJlY3QgeD0iMjAxIiB5PSIxNDAiIHdpZHRoPSI2IiBoZWlnaHQ9IjgiIGZpbGw9IiNGOEYyRTYiLz4KICAgIDxyZWN0IHg9IjE5MSIgeT0iMTU0IiB3aWR0aD0iNiIgaGVpZ2h0PSI4IiBmaWxsPSIjRjhGMkU2Ii8+CiAgICA8cmVjdCB4PSIyMDEiIHk9IjE1NCIgd2lkdGg9IjYiIGhlaWdodD0iOCIgZmlsbD0iI0Y4RjJFNiIvPgogICAgPHJlY3QgeD0iMTkxIiB5PSIxNjgiIHdpZHRoPSI2IiBoZWlnaHQ9IjgiIGZpbGw9IiNGOEYyRTYiLz4KICAgIDxyZWN0IHg9IjIwMSIgeT0iMTY4IiB3aWR0aD0iNiIgaGVpZ2h0PSI4IiBmaWxsPSIjRjhGMkU2Ii8+CiAgICA8cmVjdCB4PSIxOTEiIHk9IjE4MiIgd2lkdGg9IjYiIGhlaWdodD0iOCIgZmlsbD0iI0Y4RjJFNiIvPgogICAgPHJlY3QgeD0iMjAxIiB5PSIxODIiIHdpZHRoPSI2IiBoZWlnaHQ9IjgiIGZpbGw9IiNGOEYyRTYiLz4KICAgIDxyZWN0IHg9IjE5MSIgeT0iMTk2IiB3aWR0aD0iNiIgaGVpZ2h0PSI4IiBmaWxsPSIjRjhGMkU2Ii8+CiAgICA8cmVjdCB4PSIyMDEiIHk9IjE5NiIgd2lkdGg9IjYiIGhlaWdodD0iOCIgZmlsbD0iI0Y4RjJFNiIvPgoKICAgIDxwYXRoIGQ9Ik0yMTQgMjcwIEwyMTQgMTc1IEwyNTYgMTMwIEwyNTYgMTc1IEwyOTggMTMwIEwyOTggMjcwIFoiIGZpbGw9IiMyQjI3MjQiLz4KICAgIDxyZWN0IHg9IjIyNCIgeT0iMTUwIiB3aWR0aD0iOSIgaGVpZ2h0PSIxMSIgZmlsbD0iI0Y4RjJFNiIvPgogICAgPHJlY3QgeD0iMjQwIiB5PSIxNTAiIHdpZHRoPSI5IiBoZWlnaHQ9IjExIiBmaWxsPSIjRjhGMkU2Ii8+CiAgICA8cmVjdCB4PSIyMjQiIHk9IjE2OCIgd2lkdGg9IjkiIGhlaWdodD0iMTEiIGZpbGw9IiNGOEYyRTYiLz4KICAgIDxyZWN0IHg9IjI0MCIgeT0iMTY4IiB3aWR0aD0iOSIgaGVpZ2h0PSIxMSIgZmlsbD0iI0Y4RjJFNiIvPgogICAgPHJlY3QgeD0iMjY0IiB5PSIxNTAiIHdpZHRoPSI5IiBoZWlnaHQ9IjExIiBmaWxsPSIjRjhGMkU2Ii8+CiAgICA8cmVjdCB4PSIyODAiIHk9IjE1MCIgd2lkdGg9IjkiIGhlaWdodD0iMTEiIGZpbGw9IiNGOEYyRTYiLz4KICAgIDxyZWN0IHg9IjI2NCIgeT0iMTY4IiB3aWR0aD0iOSIgaGVpZ2h0PSIxMSIgZmlsbD0iI0Y4RjJFNiIvPgogICAgPHJlY3QgeD0iMjgwIiB5PSIxNjgiIHdpZHRoPSI5IiBoZWlnaHQ9IjExIiBmaWxsPSIjRjhGMkU2Ii8+CiAgICA8cmVjdCB4PSIyNjQiIHk9IjE4NiIgd2lkdGg9IjkiIGhlaWdodD0iMTEiIGZpbGw9IiNGOEYyRTYiLz4KICAgIDxyZWN0IHg9IjI4MCIgeT0iMTg2IiB3aWR0aD0iOSIgaGVpZ2h0PSIxMSIgZmlsbD0iI0Y4RjJFNiIvPgoKICAgIDxwYXRoIGQ9Ik0xNjggMjcwIEwxNjggMjA2IEwyMjIgMTYyIEwyNzYgMjA2IEwyNzYgMjcwIFoiIGZpbGw9IiM2Qjc0NDUiLz4KICAgIDxwYXRoIGQ9Ik0yMjIgMTYyIEwyMjIgMjA2IEwxNjggMjA2IFoiIGZpbGw9IiM1MTU5MkYiLz4KICAgIDxwYXRoIGQ9Ik0yMjIgMTYyIEwyMjIgMjA2IEwyNzYgMjA2IFoiIGZpbGw9IiM3RDg4NTIiLz4KICAgIDxjaXJjbGUgY3g9IjIyMiIgY3k9IjE4NCIgcj0iOSIgZmlsbD0iI0Y4RjJFNiIvPgogICAgPHJlY3QgeD0iMjE5IiB5PSIxODAiIHdpZHRoPSIyLjQiIGhlaWdodD0iOCIgZmlsbD0iIzUxNTkyRiIvPgogICAgPHJlY3QgeD0iMjE2LjUiIHk9IjE4My41IiB3aWR0aD0iMTEiIGhlaWdodD0iMi40IiBmaWxsPSIjNTE1OTJGIi8+CiAgICA8cmVjdCB4PSIyMDAiIHk9IjIzMiIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjM4IiBmaWxsPSIjMkIyNzI0Ii8+CiAgICA8cmVjdCB4PSIyMDYiIHk9IjI0MCIgd2lkdGg9IjEzIiBoZWlnaHQ9IjE0IiBmaWxsPSIjRjhGMkU2Ii8+CiAgICA8cmVjdCB4PSIyMjUiIHk9IjI0MCIgd2lkdGg9IjEzIiBoZWlnaHQ9IjE0IiBmaWxsPSIjRjhGMkU2Ii8+CgogICAgPGcgc3Ryb2tlPSIjMkIyNzI0IiBzdHJva2Utd2lkdGg9IjgiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICAgIDxwYXRoIGQ9Ik0yOTIgMjQ0IEwzMDggMjA0IEwzMjYgMTc0Ii8+CiAgICA8L2c+CiAgICA8Y2lyY2xlIGN4PSIyOTIiIGN5PSIyNDQiIHI9IjgiIGZpbGw9IiMyQjI3MjQiLz4KICAgIDxwYXRoIGQ9Ik0zMjYgMTc0IEwzMzggMTUwIEwzNjIgMTQ2IEwzNTIgMTcyIFoiIGZpbGw9IiMyQjI3MjQiLz4KCiAgICA8cmVjdCB4PSIxMjIiIHk9IjI4MiIgd2lkdGg9IjIzNiIgaGVpZ2h0PSIzOCIgZmlsbD0iI0Y4RjJFNiIvPgogICAgPHBhdGggZD0iTTEyMiAzMDAgUTE4MCAyODggMjQwIDI5OCBRMzAwIDMwOCAzNTggMjk2IEwzNTggMzIwIEwxMjIgMzIwIFoiIGZpbGw9IiMyQjI3MjQiLz4KICA8L2c+CgogIDxjaXJjbGUgY3g9IjI0MCIgY3k9IjIxMCIgcj0iMTIyIiBmaWxsPSJub25lIiBzdHJva2U9IiMyQjI3MjQiIHN0cm9rZS13aWR0aD0iMyIvPgoKICAgICAgICA8L3N2Zz4K">
+<title>EUROLATINA LTDA — Ingeniería Civil y Agropecuaria</title>
+<meta name="description" content="EUROLATINA INGENIERÍA & CONSTRUCCIÓN LTDA — Construcciones civiles y desarrollo agropecuario en Santa Cruz de la Sierra, Bolivia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ladrillo: #B5481F;
+    --ladrillo-dark: #8C3814;
+    --arena: #F2E8D8;
+    --arena-light: #F8F2E6;
+    --concreto: #4A4540;
+    --concreto-dark: #2B2724;
+    --oliva: #6B7445;
+    --oliva-dark: #51592F;
+    --acero: #8A8276;
+    --linea: rgba(43, 39, 36, 0.12);
+    --blanco: #FFFCF7;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Archivo', sans-serif;
+    background: var(--arena-light);
+    color: var(--concreto-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, .display {
+    font-family: 'Archivo Black', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 0.95;
+  }
+  .accent-serif {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+  section { position: relative; }
+
+  /* ===== TEXTURE BACKGROUND ===== */
+  .grain {
+    position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: 0.035; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)' /%3E%3C/svg%3E");
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(248, 242, 230, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--linea);
+  }
+  .nav-inner {
+    max-width: 1180px; margin: 0 auto; padding: 18px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-mark { flex-shrink: 0; }
+  .brand-text { font-family: 'Archivo Black', sans-serif; font-size: 15px; letter-spacing: 0.01em; }
+  .brand-text span { display: block; font-family: 'Archivo', sans-serif; font-weight: 500; font-size: 10px; letter-spacing: 0.08em; color: var(--acero); text-transform: uppercase; margin-top: 1px; }
+  .nav-links { display: flex; gap: 36px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+  .nav-links a { position: relative; padding-bottom: 4px; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--ladrillo); }
+  .nav-cta {
+    background: var(--concreto-dark); color: var(--arena-light); padding: 10px 22px;
+    font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--ladrillo); }
+  .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+  .nav-toggle svg { width: 26px; height: 26px; stroke: var(--concreto-dark); }
+
+  /* ===== HERO ===== */
+  .hero {
+    padding: 168px 0 100px; position: relative; z-index: 2;
+    background: linear-gradient(180deg, var(--arena-light) 0%, var(--arena) 100%);
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 60px; align-items: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--ladrillo); margin-bottom: 22px;
+  }
+  .eyebrow::before { content: ''; width: 28px; height: 2px; background: var(--ladrillo); }
+  .hero h1 { font-size: clamp(40px, 6vw, 68px); margin-bottom: 24px; color: var(--concreto-dark); }
+  .hero h1 .accent-serif { color: var(--ladrillo); font-size: 0.95em; }
+  .hero p.lede { font-size: 18px; color: var(--concreto); max-width: 480px; margin-bottom: 36px; }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--ladrillo); color: var(--arena-light); padding: 16px 32px;
+    font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+    display: inline-flex; align-items: center; gap: 10px; transition: all 0.2s;
+  }
+  .btn-primary:hover { background: var(--ladrillo-dark); transform: translateY(-2px); }
+  .btn-secondary {
+    border: 1.5px solid var(--concreto-dark); color: var(--concreto-dark); padding: 16px 32px;
+    font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+    display: inline-flex; align-items: center; transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: var(--concreto-dark); color: var(--arena-light); }
+
+  .hero-visual { position: relative; aspect-ratio: 4/5; }
+  .blueprint-card {
+    position: absolute; inset: 0; background: var(--concreto-dark); border-radius: 4px; overflow: hidden;
+  }
+  .blueprint-grid {
+    position: absolute; inset: 0; opacity: 0.5;
+    background-image:
+      linear-gradient(var(--acero) 1px, transparent 1px),
+      linear-gradient(90deg, var(--acero) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .blueprint-content { position: absolute; inset: 0; padding: 36px; display: flex; flex-direction: column; justify-content: space-between; }
+  .blueprint-label { font-size: 11px; color: var(--arena); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; }
+  .blueprint-stat { color: var(--arena-light); }
+  .blueprint-stat .num { font-family: 'Archivo Black', sans-serif; font-size: 56px; color: var(--ladrillo); line-height: 1; }
+  .blueprint-stat .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--acero); margin-top: 6px; }
+  .blueprint-stats-row { display: flex; gap: 36px; }
+  .corner-mark { position: absolute; width: 18px; height: 18px; border: 2px solid var(--ladrillo); }
+  .corner-mark.tl { top: 18px; left: 18px; border-right: none; border-bottom: none; }
+  .corner-mark.br { bottom: 18px; right: 18px; border-left: none; border-top: none; }
+
+  /* ===== TICKER ===== */
+  .ticker-bar { background: var(--concreto-dark); padding: 14px 0; overflow: hidden; position: relative; z-index: 2; }
+  .ticker-track { display: flex; gap: 48px; white-space: nowrap; animation: scroll 28s linear infinite; }
+  .ticker-track span { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--arena); display: flex; align-items: center; gap: 48px; }
+  .ticker-track span::after { content: '◆'; color: var(--ladrillo); font-size: 8px; }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ===== SECTION HEADER ===== */
+  .section-head { margin-bottom: 56px; max-width: 640px; }
+  .section-head .eyebrow { color: var(--oliva-dark); }
+  .section-head .eyebrow::before { background: var(--oliva-dark); }
+  .section-head h2 { font-size: clamp(30px, 4vw, 44px); color: var(--concreto-dark); }
+  .section-head p { margin-top: 16px; font-size: 16px; color: var(--concreto); }
+
+  /* ===== NOSOTROS ===== */
+  .nosotros { padding: 110px 0; background: var(--arena-light); }
+  .nosotros-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .nosotros-text p { font-size: 17px; color: var(--concreto); margin-bottom: 20px; }
+  .nosotros-text p strong { color: var(--concreto-dark); font-weight: 700; }
+  .pillars { display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--linea); }
+  .pillar { display: grid; grid-template-columns: 56px 1fr; gap: 20px; padding: 26px 0; border-bottom: 1px solid var(--linea); }
+  .pillar-num { font-family: 'Archivo Black', sans-serif; font-size: 13px; color: var(--ladrillo); padding-top: 3px; }
+  .pillar h4 { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 16px; text-transform: none; margin-bottom: 6px; color: var(--concreto-dark); }
+  .pillar p { font-size: 14px; color: var(--acero); text-transform: none; letter-spacing: 0; line-height: 1.5; }
+
+  /* ===== SERVICIOS ===== */
+  .servicios { padding: 110px 0; background: var(--concreto-dark); color: var(--arena-light); }
+  .servicios .section-head .eyebrow { color: var(--ladrillo); }
+  .servicios .section-head .eyebrow::before { background: var(--ladrillo); }
+  .servicios .section-head h2 { color: var(--arena-light); }
+  .servicios .section-head p { color: var(--acero); }
+  .servicios-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden; }
+  .servicio-col { background: var(--concreto-dark); padding: 44px; }
+  .servicio-col.civil { border-top: 3px solid var(--ladrillo); }
+  .servicio-col.agro { border-top: 3px solid var(--oliva); }
+  .servicio-col h3 { font-size: 22px; margin-bottom: 8px; }
+  .servicio-col.civil h3 { color: var(--ladrillo); }
+  .servicio-col.agro h3 { color: var(--oliva); }
+  .servicio-col .sub { font-size: 13px; color: var(--acero); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 28px; display: block; }
+  .servicio-list { list-style: none; }
+  .servicio-list li { padding: 16px 0; border-top: 1px solid rgba(255,255,255,0.08); font-size: 15px; display: flex; align-items: baseline; gap: 14px; }
+  .servicio-list li:first-child { border-top: none; }
+  .servicio-list li::before { content: '—'; color: var(--acero); flex-shrink: 0; }
+
+  /* ===== PROYECTOS ===== */
+  .proyectos { padding: 110px 0; background: var(--arena); }
+  .proyectos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .proyecto-card {
+    background: var(--arena-light); border: 1px solid var(--linea); border-radius: 4px; overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .proyecto-card:hover { transform: translateY(-6px); box-shadow: 0 16px 32px rgba(43,39,36,0.12); }
+  .proyecto-visual {
+    aspect-ratio: 16/11; position: relative; display: flex; align-items: center; justify-content: center;
+    background: repeating-linear-gradient(135deg, var(--concreto-dark) 0px, var(--concreto-dark) 2px, transparent 2px, transparent 14px);
+  }
+  .proyecto-visual::before { content: ''; position: absolute; inset: 0; background: var(--concreto-dark); opacity: 0.92; }
+  .proyecto-tag { position: relative; z-index: 2; color: var(--arena-light); font-family: 'Archivo Black', sans-serif; font-size: 13px; letter-spacing: 0.04em; text-align: center; padding: 0 20px; }
+  .proyecto-card.civil-1 .proyecto-visual::before { background: var(--ladrillo-dark); }
+  .proyecto-card.civil-2 .proyecto-visual::before { background: var(--concreto-dark); }
+  .proyecto-card.agro-1 .proyecto-visual::before { background: var(--oliva-dark); }
+  .proyecto-body { padding: 24px 26px; }
+  .proyecto-cat { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ladrillo); margin-bottom: 8px; }
+  .proyecto-card.agro-1 .proyecto-cat { color: var(--oliva-dark); }
+  .proyecto-body h4 { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 17px; text-transform: none; color: var(--concreto-dark); margin-bottom: 6px; }
+  .proyecto-body p { font-size: 14px; color: var(--acero); }
+
+  /* ===== CONTACTO ===== */
+  .contacto { padding: 110px 0 0; background: var(--arena-light); }
+  .contacto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--linea); border-radius: 4px; overflow: hidden; }
+  .contacto-info { padding: 56px; background: var(--arena-light); }
+  .contacto-info h2 { font-size: 32px; margin-bottom: 14px; color: var(--concreto-dark); }
+  .contacto-info > p { color: var(--concreto); margin-bottom: 36px; font-size: 15px; max-width: 380px; }
+  .contact-item { display: flex; gap: 18px; padding: 20px 0; border-top: 1px solid var(--linea); align-items: flex-start; }
+  .contact-item:first-of-type { border-top: none; }
+  .contact-icon { width: 38px; height: 38px; background: var(--ladrillo); color: var(--arena-light); border-radius: 4px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .contact-icon svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
+  .contact-text .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--acero); font-weight: 700; margin-bottom: 4px; }
+  .contact-text .value { font-size: 15px; color: var(--concreto-dark); font-weight: 600; }
+  .contacto-map {
+    background: var(--concreto-dark); position: relative; min-height: 380px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .map-grid {
+    position: absolute; inset: 0; opacity: 0.5;
+    background-image: linear-gradient(var(--acero) 1px, transparent 1px), linear-gradient(90deg, var(--acero) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .map-pin { position: relative; z-index: 2; text-align: center; color: var(--arena-light); }
+  .map-pin svg { width: 44px; height: 44px; stroke: var(--ladrillo); fill: none; stroke-width: 1.5; margin: 0 auto 14px; }
+  .map-pin .city { font-family: 'Archivo Black', sans-serif; font-size: 20px; }
+  .map-pin .addr { font-size: 13px; color: var(--acero); margin-top: 6px; }
+
+  /* ===== FOOTER ===== */
+  footer { background: var(--concreto-dark); color: var(--acero); padding: 56px 0 32px; margin-top: 80px; }
+  .footer-grid { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 32px; padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .footer-brand { display: flex; align-items: center; gap: 12px; }
+  .footer-brand .brand-text { color: var(--arena-light); }
+  .footer-nav { display: flex; gap: 32px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+  .footer-nav a:hover { color: var(--arena-light); }
+  .footer-bottom { padding-top: 24px; display: flex; justify-content: space-between; font-size: 12px; flex-wrap: wrap; gap: 12px; }
+
+  /* ===== WHATSAPP FLOAT ===== */
+  .wa-float {
+    position: fixed; bottom: 26px; right: 26px; z-index: 99;
+    width: 58px; height: 58px; background: #25D366; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25); transition: transform 0.2s;
+  }
+  .wa-float:hover { transform: scale(1.08); }
+  .wa-float svg { width: 28px; height: 28px; fill: white; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 860px) {
+    .nav-links, .nav-cta { display: none; }
+    .nav-toggle { display: block; }
+    .hero-grid, .nosotros-grid, .contacto-grid { grid-template-columns: 1fr; }
+    .hero { padding: 130px 0 70px; }
+    .hero-visual { aspect-ratio: 16/10; margin-top: 20px; }
+    .servicios-cols { grid-template-columns: 1fr; }
+    .proyectos-grid { grid-template-columns: 1fr; }
+    .wrap { padding: 0 22px; }
+    .contacto-info { padding: 40px 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-track { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  :focus-visible { outline: 2px solid var(--ladrillo); outline-offset: 3px; }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#inicio" class="brand">
+      <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDQwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMjAgMCA0NDAgNDAwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxkZWZzPgogICAgPGNsaXBQYXRoIGlkPSJnZWFyV2luZG93Ij4KICAgICAgPGNpcmNsZSBjeD0iMjQwIiBjeT0iMjEwIiByPSIxMTgiLz4KICAgIDwvY2xpcFBhdGg+CiAgPC9kZWZzPgoKICA8Y2lyY2xlIGN4PSIyNDAiIGN5PSIyMTAiIHI9IjE5MCIgZmlsbD0iI0Y4RjJFNiIvPgoKICA8ZyBmaWxsPSIjQjU0ODFGIj4KICAgIDxnIGlkPSJ0ZWV0aCI+CiAgICAgIDxyZWN0IHg9IjIyMiIgeT0iMTQiIHdpZHRoPSIzNiIgaGVpZ2h0PSI0NiIgcng9IjQiLz4KICAgIDwvZz4KICAgIDx1c2UgaHJlZj0iI3RlZXRoIiB0cmFuc2Zvcm09InJvdGF0ZSgzMCAyNDAgMjEwKSIvPgogICAgPHVzZSBocmVmPSIjdGVldGgiIHRyYW5zZm9ybT0icm90YXRlKDYwIDI0MCAyMTApIi8+CiAgICA8dXNlIGhyZWY9IiN0ZWV0aCIgdHJhbnNmb3JtPSJyb3RhdGUoOTAgMjQwIDIxMCkiLz4KICAgIDx1c2UgaHJlZj0iI3RlZXRoIiB0cmFuc2Zvcm09InJvdGF0ZSgxMjAgMjQwIDIxMCkiLz4KICAgIDx1c2UgaHJlZj0iI3RlZXRoIiB0cmFuc2Zvcm09InJvdGF0ZSgxNTAgMjQwIDIxMCkiLz4KICAgIDx1c2UgaHJlZj0iI3RlZXRoIiB0cmFuc2Zvcm09InJvdGF0ZSgxODAgMjQwIDIxMCkiLz4KICAgIDx1c2UgaHJlZj0iI3RlZXRoIiB0cmFuc2Zvcm09InJvdGF0ZSgyMTAgMjQwIDIxMCkiLz4KICAgIDx1c2UgaHJlZj0iI3RlZXRoIiB0cmFuc2Zvcm09InJvdGF0ZSgyNDAgMjQwIDIxMCkiLz4KICAgIDx1c2UgaHJlZj0iI3RlZXRoIiB0cmFuc2Zvcm09InJvdGF0ZSgyNzAgMjQwIDIxMCkiLz4KICAgIDx1c2UgaHJlZj0iI3RlZXRoIiB0cmFuc2Zvcm09InJvdGF0ZSgzMDAgMjQwIDIxMCkiLz4KICAgIDx1c2UgaHJlZj0iI3RlZXRoIiB0cmFuc2Zvcm09InJvdGF0ZSgzMzAgMjQwIDIxMCkiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iMjQwIiBjeT0iMjEwIiByPSIxNTAiIGZpbGw9IiNCNTQ4MUYiLz4KICA8Y2lyY2xlIGN4PSIyNDAiIGN5PSIyMTAiIHI9IjEyMiIgZmlsbD0iI0Y4RjJFNiIvPgoKICA8ZyBjbGlwLXBhdGg9InVybCgjZ2VhcldpbmRvdykiPgogICAgPHJlY3QgeD0iMTIyIiB5PSIxMjAiIHdpZHRoPSIyMzYiIGhlaWdodD0iMjAwIiBmaWxsPSIjRjhGMkU2Ii8+CgogICAgPHJlY3QgeD0iMTQyIiB5PSIxNTAiIHdpZHRoPSIzNCIgaGVpZ2h0PSIxMjAiIGZpbGw9IiMyQjI3MjQiLz4KICAgIDxyZWN0IHg9IjE1MCIgeT0iMTYwIiB3aWR0aD0iNyIgaGVpZ2h0PSI5IiBmaWxsPSIjRjhGMkU2Ii8+CiAgICA8cmVjdCB4PSIxNjIiIHk9IjE2MCIgd2lkdGg9IjciIGhlaWdodD0iOSIgZmlsbD0iI0Y4RjJFNiIvPgogICAgPHJlY3QgeD0iMTUwIiB5PSIxNzYiIHdpZHRoPSI3IiBoZWlnaHQ9IjkiIGZpbGw9IiNGOEYyRTYiLz4KICAgIDxyZWN0IHg9IjE2MiIgeT0iMTc2IiB3aWR0aD0iNyIgaGVpZ2h0PSI5IiBmaWxsPSIjRjhGMkU2Ii8+CiAgICA8cmVjdCB4PSIxNTAiIHk9IjE5MiIgd2lkdGg9IjciIGhlaWdodD0iOSIgZmlsbD0iI0Y4RjJFNiIvPgogICAgPHJlY3QgeD0iMTYyIiB5PSIxOTIiIHdpZHRoPSI3IiBoZWlnaHQ9IjkiIGZpbGw9IiNGOEYyRTYiLz4KICAgIDxyZWN0IHg9IjE1MCIgeT0iMjA4IiB3aWR0aD0iNyIgaGVpZ2h0PSI5IiBmaWxsPSIjRjhGMkU2Ii8+CiAgICA8cmVjdCB4PSIxNjIiIHk9IjIwOCIgd2lkdGg9IjciIGhlaWdodD0iOSIgZmlsbD0iI0Y4RjJFNiIvPgoKICAgIDxyZWN0IHg9IjE4NCIgeT0iMTMwIiB3aWR0aD0iMzAiIGhlaWdodD0iMTQwIiBmaWxsPSIjNEE0NTQwIi8+CiAgICA8cmVjdCB4PSIxOTEiIHk9IjE0MCIgd2lkdGg9IjYiIGhlaWdodD0iOCIgZmlsbD0iI0Y4RjJFNiIvPgogICAgPHJlY3QgeD0iMjAxIiB5PSIxNDAiIHdpZHRoPSI2IiBoZWlnaHQ9IjgiIGZpbGw9IiNGOEYyRTYiLz4KICAgIDxyZWN0IHg9IjE5MSIgeT0iMTU0IiB3aWR0aD0iNiIgaGVpZ2h0PSI4IiBmaWxsPSIjRjhGMkU2Ii8+CiAgICA8cmVjdCB4PSIyMDEiIHk9IjE1NCIgd2lkdGg9IjYiIGhlaWdodD0iOCIgZmlsbD0iI0Y4RjJFNiIvPgogICAgPHJlY3QgeD0iMTkxIiB5PSIxNjgiIHdpZHRoPSI2IiBoZWlnaHQ9IjgiIGZpbGw9IiNGOEYyRTYiLz4KICAgIDxyZWN0IHg9IjIwMSIgeT0iMTY4IiB3aWR0aD0iNiIgaGVpZ2h0PSI4IiBmaWxsPSIjRjhGMkU2Ii8+CiAgICA8cmVjdCB4PSIxOTEiIHk9IjE4MiIgd2lkdGg9IjYiIGhlaWdodD0iOCIgZmlsbD0iI0Y4RjJFNiIvPgogICAgPHJlY3QgeD0iMjAxIiB5PSIxODIiIHdpZHRoPSI2IiBoZWlnaHQ9IjgiIGZpbGw9IiNGOEYyRTYiLz4KICAgIDxyZWN0IHg9IjE5MSIgeT0iMTk2IiB3aWR0aD0iNiIgaGVpZ2h0PSI4IiBmaWxsPSIjRjhGMkU2Ii8+CiAgICA8cmVjdCB4PSIyMDEiIHk9IjE5NiIgd2lkdGg9IjYiIGhlaWdodD0iOCIgZmlsbD0iI0Y4RjJFNiIvPgoKICAgIDxwYXRoIGQ9Ik0yMTQgMjcwIEwyMTQgMTc1IEwyNTYgMTMwIEwyNTYgMTc1IEwyOTggMTMwIEwyOTggMjcwIFoiIGZpbGw9IiMyQjI3MjQiLz4KICAgIDxyZWN0IHg9IjIyNCIgeT0iMTUwIiB3aWR0aD0iOSIgaGVpZ2h0PSIxMSIgZmlsbD0iI0Y4RjJFNiIvPgogICAgPHJlY3QgeD0iMjQwIiB5PSIxNTAiIHdpZHRoPSI5IiBoZWlnaHQ9IjExIiBmaWxsPSIjRjhGMkU2Ii8+CiAgICA8cmVjdCB4PSIyMjQiIHk9IjE2OCIgd2lkdGg9IjkiIGhlaWdodD0iMTEiIGZpbGw9IiNGOEYyRTYiLz4KICAgIDxyZWN0IHg9IjI0MCIgeT0iMTY4IiB3aWR0aD0iOSIgaGVpZ2h0PSIxMSIgZmlsbD0iI0Y4RjJFNiIvPgogICAgPHJlY3QgeD0iMjY0IiB5PSIxNTAiIHdpZHRoPSI5IiBoZWlnaHQ9IjExIiBmaWxsPSIjRjhGMkU2Ii8+CiAgICA8cmVjdCB4PSIyODAiIHk9IjE1MCIgd2lkdGg9IjkiIGhlaWdodD0iMTEiIGZpbGw9IiNGOEYyRTYiLz4KICAgIDxyZWN0IHg9IjI2NCIgeT0iMTY4IiB3aWR0aD0iOSIgaGVpZ2h0PSIxMSIgZmlsbD0iI0Y4RjJFNiIvPgogICAgPHJlY3QgeD0iMjgwIiB5PSIxNjgiIHdpZHRoPSI5IiBoZWlnaHQ9IjExIiBmaWxsPSIjRjhGMkU2Ii8+CiAgICA8cmVjdCB4PSIyNjQiIHk9IjE4NiIgd2lkdGg9IjkiIGhlaWdodD0iMTEiIGZpbGw9IiNGOEYyRTYiLz4KICAgIDxyZWN0IHg9IjI4MCIgeT0iMTg2IiB3aWR0aD0iOSIgaGVpZ2h0PSIxMSIgZmlsbD0iI0Y4RjJFNiIvPgoKICAgIDxwYXRoIGQ9Ik0xNjggMjcwIEwxNjggMjA2IEwyMjIgMTYyIEwyNzYgMjA2IEwyNzYgMjcwIFoiIGZpbGw9IiM2Qjc0NDUiLz4KICAgIDxwYXRoIGQ9Ik0yMjIgMTYyIEwyMjIgMjA2IEwxNjggMjA2IFoiIGZpbGw9IiM1MTU5MkYiLz4KICAgIDxwYXRoIGQ9Ik0yMjIgMTYyIEwyMjIgMjA2IEwyNzYgMjA2IFoiIGZpbGw9IiM3RDg4NTIiLz4KICAgIDxjaXJjbGUgY3g9IjIyMiIgY3k9IjE4NCIgcj0iOSIgZmlsbD0iI0Y4RjJFNiIvPgogICAgPHJlY3QgeD0iMjE5IiB5PSIxODAiIHdpZHRoPSIyLjQiIGhlaWdodD0iOCIgZmlsbD0iIzUxNTkyRiIvPgogICAgPHJlY3QgeD0iMjE2LjUiIHk9IjE4My41IiB3aWR0aD0iMTEiIGhlaWdodD0iMi40IiBmaWxsPSIjNTE1OTJGIi8+CiAgICA8cmVjdCB4PSIyMDAiIHk9IjIzMiIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjM4IiBmaWxsPSIjMkIyNzI0Ii8+CiAgICA8cmVjdCB4PSIyMDYiIHk9IjI0MCIgd2lkdGg9IjEzIiBoZWlnaHQ9IjE0IiBmaWxsPSIjRjhGMkU2Ii8+CiAgICA8cmVjdCB4PSIyMjUiIHk9IjI0MCIgd2lkdGg9IjEzIiBoZWlnaHQ9IjE0IiBmaWxsPSIjRjhGMkU2Ii8+CgogICAgPGcgc3Ryb2tlPSIjMkIyNzI0IiBzdHJva2Utd2lkdGg9IjgiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICAgIDxwYXRoIGQ9Ik0yOTIgMjQ0IEwzMDggMjA0IEwzMjYgMTc0Ii8+CiAgICA8L2c+CiAgICA8Y2lyY2xlIGN4PSIyOTIiIGN5PSIyNDQiIHI9IjgiIGZpbGw9IiMyQjI3MjQiLz4KICAgIDxwYXRoIGQ9Ik0zMjYgMTc0IEwzMzggMTUwIEwzNjIgMTQ2IEwzNTIgMTcyIFoiIGZpbGw9IiMyQjI3MjQiLz4KCiAgICA8cmVjdCB4PSIxMjIiIHk9IjI4MiIgd2lkdGg9IjIzNiIgaGVpZ2h0PSIzOCIgZmlsbD0iI0Y4RjJFNiIvPgogICAgPHBhdGggZD0iTTEyMiAzMDAgUTE4MCAyODggMjQwIDI5OCBRMzAwIDMwOCAzNTggMjk2IEwzNTggMzIwIEwxMjIgMzIwIFoiIGZpbGw9IiMyQjI3MjQiLz4KICA8L2c+CgogIDxjaXJjbGUgY3g9IjI0MCIgY3k9IjIxMCIgcj0iMTIyIiBmaWxsPSJub25lIiBzdHJva2U9IiMyQjI3MjQiIHN0cm9rZS13aWR0aD0iMyIvPgoKICAgICAgICA8L3N2Zz4K" alt="Eurolatina" style="width:48px;height:44px;object-fit:contain;flex-shrink:0;">
+      <div class="brand-text">EUROLATINA<span>Ingeniería &amp; Construcción</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="#nosotros">Nosotros</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <a href="#contacto" class="nav-cta">Cotizar proyecto</a>
+    <button class="nav-toggle" aria-label="Menú">
+      <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Santa Cruz de la Sierra · Bolivia</div>
+        <h1>Construimos<br>lo civil.<br><span class="accent-serif">Cultivamos</span><br>lo agropecuario.</h1>
+        <p class="lede">EUROLATINA INGENIERÍA &amp; CONSTRUCCIÓN LTDA desarrolla obras civiles y proyectos agropecuarios con un mismo estándar: solidez técnica de principio a fin.</p>
+        <div class="hero-ctas">
+          <a href="#contacto" class="btn-primary">
+            Solicitar cotización
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#servicios" class="btn-secondary">Ver servicios</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="blueprint-card">
+          <div class="blueprint-grid"></div>
+          <div class="corner-mark tl"></div>
+          <div class="corner-mark br"></div>
+          <div class="blueprint-content">
+            <div class="blueprint-label">Ficha técnica — EUROLATINA LTDA</div>
+            <div class="blueprint-stats-row">
+              <div class="blueprint-stat">
+                <div class="num">02</div>
+                <div class="label">Líneas de negocio</div>
+              </div>
+              <div class="blueprint-stat">
+                <div class="num">100%</div>
+                <div class="label">Supervisión técnica</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker-bar">
+  <div class="ticker-track">
+    <span>Construcciones Civiles <span>Desarrollo Agropecuario <span>Infraestructura <span>Movimiento de Tierras <span>Proyectos Rurales <span>Santa Cruz de la Sierra, Bolivia <span>Construcciones Civiles <span>Desarrollo Agropecuario <span>Infraestructura <span>Movimiento de Tierras <span>Proyectos Rurales <span>Santa Cruz de la Sierra, Bolivia
+  </div>
+</div>
+
+<section class="nosotros" id="nosotros">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Quiénes somos</div>
+      <h2>Dos rubros, <span class="accent-serif" style="text-transform:none;">un mismo criterio</span></h2>
+    </div>
+    <div class="nosotros-grid">
+      <div class="nosotros-text">
+        <p><strong>EUROLATINA INGENIERÍA &amp; CONSTRUCCIÓN LTDA</strong> (nombre comercial EUROLATINA LTDA) es una empresa boliviana que opera en dos frentes complementarios: la construcción civil y el desarrollo agropecuario.</p>
+        <p>Entendemos que ambos rubros comparten una misma base: planificación rigurosa, manejo responsable del territorio y ejecución supervisada de principio a fin. Esa lógica de ingeniería aplicada es la que trasladamos a cada obra y a cada proyecto productivo que emprendemos.</p>
+        <p>Con sede en Santa Cruz de la Sierra, atendemos clientes particulares, instituciones y proyectos comunitarios en la región.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-num">01</div>
+          <div><h4>Visión técnica</h4><p>Cada proyecto parte de un estudio técnico antes que de una cotización.</p></div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">02</div>
+          <div><h4>Doble especialización</h4><p>Equipos con experiencia diferenciada en obra civil y en manejo agropecuario.</p></div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">03</div>
+          <div><h4>Presencia regional</h4><p>Operamos en Santa Cruz de la Sierra y zonas rurales del departamento.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="servicios" id="servicios">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Lo que hacemos</div>
+      <h2>Nuestros servicios</h2>
+      <p>Dos líneas de trabajo independientes, con el mismo respaldo técnico.</p>
+    </div>
+    <div class="servicios-cols">
+      <div class="servicio-col civil">
+        <span class="sub">Línea 01</span>
+        <h3>Construcciones civiles</h3>
+        <ul class="servicio-list">
+          <li>Construcción de obra gruesa y acabados</li>
+          <li>Remodelaciones y ampliaciones</li>
+          <li>Movimiento de tierras y nivelación de terrenos</li>
+          <li>Supervisión y dirección de obra</li>
+          <li>Infraestructura básica (accesos, cercos, drenajes)</li>
+        </ul>
+      </div>
+      <div class="servicio-col agro">
+        <span class="sub">Línea 02</span>
+        <h3>Agropecuaria</h3>
+        <ul class="servicio-list">
+          <li>Habilitación y preparación de terrenos productivos</li>
+          <li>Infraestructura rural (corrales, depósitos, caminos internos)</li>
+          <li>Apoyo técnico a proyectos agrícolas y ganaderos</li>
+          <li>Sistemas básicos de riego y manejo de agua</li>
+          <li>Asesoría en planificación de predios</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="proyectos" id="proyectos">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Trabajo realizado</div>
+      <h2>Proyectos</h2>
+      <p>Una muestra de los rubros donde trabajamos. Las fichas de proyectos específicos se irán incorporando.</p>
+    </div>
+    <div class="proyectos-grid">
+      <div class="proyecto-card civil-1">
+        <div class="proyecto-visual"><div class="proyecto-tag">OBRA CIVIL</div></div>
+        <div class="proyecto-body">
+          <div class="proyecto-cat">Construcción</div>
+          <h4>Edificaciones y remodelaciones</h4>
+          <p>Proyectos de construcción y ampliación en Santa Cruz de la Sierra.</p>
+        </div>
+      </div>
+      <div class="proyecto-card civil-2">
+        <div class="proyecto-visual"><div class="proyecto-tag">INFRAESTRUCTURA</div></div>
+        <div class="proyecto-body">
+          <div class="proyecto-cat">Movimiento de tierras</div>
+          <h4>Nivelación y accesos</h4>
+          <p>Preparación de terrenos e infraestructura básica de acceso.</p>
+        </div>
+      </div>
+      <div class="proyecto-card agro-1">
+        <div class="proyecto-visual"><div class="proyecto-tag">AGROPECUARIA</div></div>
+        <div class="proyecto-body">
+          <div class="proyecto-cat">Desarrollo rural</div>
+          <h4>Habilitación de predios</h4>
+          <p>Acompañamiento técnico en proyectos agropecuarios de la región.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contacto" id="contacto">
+  <div class="wrap">
+    <div class="contacto-grid">
+      <div class="contacto-info">
+        <h2>Conversemos sobre tu proyecto</h2>
+        <p>Escríbenos para una cotización o visita técnica. Respondemos por teléfono, correo o WhatsApp.</p>
+
+        <div class="contact-item">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div class="contact-text"><div class="label">Teléfono</div><div class="value">+591 67210906</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/></svg></div>
+          <div class="contact-text"><div class="label">Correo</div><div class="value">contactoeurolatina@gmail.com</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div class="contact-text"><div class="label">Dirección</div><div class="value">Calle Las Rosas N° 6, Santa Cruz de la Sierra</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z"/></svg></div>
+          <div class="contact-text"><div class="label">NIT</div><div class="value">397612029</div></div>
+        </div>
+      </div>
+      <div class="contacto-map">
+        <div class="map-grid"></div>
+        <div class="map-pin">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div class="city">Santa Cruz de la Sierra</div>
+          <div class="addr">Calle Las Rosas N° 6</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDQwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMjAgMCA0NDAgNDAwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxkZWZzPgogICAgPGNsaXBQYXRoIGlkPSJnZWFyV2luZG93Ij4KICAgICAgPGNpcmNsZSBjeD0iMjQwIiBjeT0iMjEwIiByPSIxMTgiLz4KICAgIDwvY2xpcFBhdGg+CiAgPC9kZWZzPgoKICA8Y2lyY2xlIGN4PSIyNDAiIGN5PSIyMTAiIHI9IjE5MCIgZmlsbD0iI0Y4RjJFNiIvPgoKICA8ZyBmaWxsPSIjQjU0ODFGIj4KICAgIDxnIGlkPSJ0ZWV0aCI+CiAgICAgIDxyZWN0IHg9IjIyMiIgeT0iMTQiIHdpZHRoPSIzNiIgaGVpZ2h0PSI0NiIgcng9IjQiLz4KICAgIDwvZz4KICAgIDx1c2UgaHJlZj0iI3RlZXRoIiB0cmFuc2Zvcm09InJvdGF0ZSgzMCAyNDAgMjEwKSIvPgogICAgPHVzZSBocmVmPSIjdGVldGgiIHRyYW5zZm9ybT0icm90YXRlKDYwIDI0MCAyMTApIi8+CiAgICA8dXNlIGhyZWY9IiN0ZWV0aCIgdHJhbnNmb3JtPSJyb3RhdGUoOTAgMjQwIDIxMCkiLz4KICAgIDx1c2UgaHJlZj0iI3RlZXRoIiB0cmFuc2Zvcm09InJvdGF0ZSgxMjAgMjQwIDIxMCkiLz4KICAgIDx1c2UgaHJlZj0iI3RlZXRoIiB0cmFuc2Zvcm09InJvdGF0ZSgxNTAgMjQwIDIxMCkiLz4KICAgIDx1c2UgaHJlZj0iI3RlZXRoIiB0cmFuc2Zvcm09InJvdGF0ZSgxODAgMjQwIDIxMCkiLz4KICAgIDx1c2UgaHJlZj0iI3RlZXRoIiB0cmFuc2Zvcm09InJvdGF0ZSgyMTAgMjQwIDIxMCkiLz4KICAgIDx1c2UgaHJlZj0iI3RlZXRoIiB0cmFuc2Zvcm09InJvdGF0ZSgyNDAgMjQwIDIxMCkiLz4KICAgIDx1c2UgaHJlZj0iI3RlZXRoIiB0cmFuc2Zvcm09InJvdGF0ZSgyNzAgMjQwIDIxMCkiLz4KICAgIDx1c2UgaHJlZj0iI3RlZXRoIiB0cmFuc2Zvcm09InJvdGF0ZSgzMDAgMjQwIDIxMCkiLz4KICAgIDx1c2UgaHJlZj0iI3RlZXRoIiB0cmFuc2Zvcm09InJvdGF0ZSgzMzAgMjQwIDIxMCkiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iMjQwIiBjeT0iMjEwIiByPSIxNTAiIGZpbGw9IiNCNTQ4MUYiLz4KICA8Y2lyY2xlIGN4PSIyNDAiIGN5PSIyMTAiIHI9IjEyMiIgZmlsbD0iI0Y4RjJFNiIvPgoKICA8ZyBjbGlwLXBhdGg9InVybCgjZ2VhcldpbmRvdykiPgogICAgPHJlY3QgeD0iMTIyIiB5PSIxMjAiIHdpZHRoPSIyMzYiIGhlaWdodD0iMjAwIiBmaWxsPSIjRjhGMkU2Ii8+CgogICAgPHJlY3QgeD0iMTQyIiB5PSIxNTAiIHdpZHRoPSIzNCIgaGVpZ2h0PSIxMjAiIGZpbGw9IiMyQjI3MjQiLz4KICAgIDxyZWN0IHg9IjE1MCIgeT0iMTYwIiB3aWR0aD0iNyIgaGVpZ2h0PSI5IiBmaWxsPSIjRjhGMkU2Ii8+CiAgICA8cmVjdCB4PSIxNjIiIHk9IjE2MCIgd2lkdGg9IjciIGhlaWdodD0iOSIgZmlsbD0iI0Y4RjJFNiIvPgogICAgPHJlY3QgeD0iMTUwIiB5PSIxNzYiIHdpZHRoPSI3IiBoZWlnaHQ9IjkiIGZpbGw9IiNGOEYyRTYiLz4KICAgIDxyZWN0IHg9IjE2MiIgeT0iMTc2IiB3aWR0aD0iNyIgaGVpZ2h0PSI5IiBmaWxsPSIjRjhGMkU2Ii8+CiAgICA8cmVjdCB4PSIxNTAiIHk9IjE5MiIgd2lkdGg9IjciIGhlaWdodD0iOSIgZmlsbD0iI0Y4RjJFNiIvPgogICAgPHJlY3QgeD0iMTYyIiB5PSIxOTIiIHdpZHRoPSI3IiBoZWlnaHQ9IjkiIGZpbGw9IiNGOEYyRTYiLz4KICAgIDxyZWN0IHg9IjE1MCIgeT0iMjA4IiB3aWR0aD0iNyIgaGVpZ2h0PSI5IiBmaWxsPSIjRjhGMkU2Ii8+CiAgICA8cmVjdCB4PSIxNjIiIHk9IjIwOCIgd2lkdGg9IjciIGhlaWdodD0iOSIgZmlsbD0iI0Y4RjJFNiIvPgoKICAgIDxyZWN0IHg9IjE4NCIgeT0iMTMwIiB3aWR0aD0iMzAiIGhlaWdodD0iMTQwIiBmaWxsPSIjNEE0NTQwIi8+CiAgICA8cmVjdCB4PSIxOTEiIHk9IjE0MCIgd2lkdGg9IjYiIGhlaWdodD0iOCIgZmlsbD0iI0Y4RjJFNiIvPgogICAgPHJlY3QgeD0iMjAxIiB5PSIxNDAiIHdpZHRoPSI2IiBoZWlnaHQ9IjgiIGZpbGw9IiNGOEYyRTYiLz4KICAgIDxyZWN0IHg9IjE5MSIgeT0iMTU0IiB3aWR0aD0iNiIgaGVpZ2h0PSI4IiBmaWxsPSIjRjhGMkU2Ii8+CiAgICA8cmVjdCB4PSIyMDEiIHk9IjE1NCIgd2lkdGg9IjYiIGhlaWdodD0iOCIgZmlsbD0iI0Y4RjJFNiIvPgogICAgPHJlY3QgeD0iMTkxIiB5PSIxNjgiIHdpZHRoPSI2IiBoZWlnaHQ9IjgiIGZpbGw9IiNGOEYyRTYiLz4KICAgIDxyZWN0IHg9IjIwMSIgeT0iMTY4IiB3aWR0aD0iNiIgaGVpZ2h0PSI4IiBmaWxsPSIjRjhGMkU2Ii8+CiAgICA8cmVjdCB4PSIxOTEiIHk9IjE4MiIgd2lkdGg9IjYiIGhlaWdodD0iOCIgZmlsbD0iI0Y4RjJFNiIvPgogICAgPHJlY3QgeD0iMjAxIiB5PSIxODIiIHdpZHRoPSI2IiBoZWlnaHQ9IjgiIGZpbGw9IiNGOEYyRTYiLz4KICAgIDxyZWN0IHg9IjE5MSIgeT0iMTk2IiB3aWR0aD0iNiIgaGVpZ2h0PSI4IiBmaWxsPSIjRjhGMkU2Ii8+CiAgICA8cmVjdCB4PSIyMDEiIHk9IjE5NiIgd2lkdGg9IjYiIGhlaWdodD0iOCIgZmlsbD0iI0Y4RjJFNiIvPgoKICAgIDxwYXRoIGQ9Ik0yMTQgMjcwIEwyMTQgMTc1IEwyNTYgMTMwIEwyNTYgMTc1IEwyOTggMTMwIEwyOTggMjcwIFoiIGZpbGw9IiMyQjI3MjQiLz4KICAgIDxyZWN0IHg9IjIyNCIgeT0iMTUwIiB3aWR0aD0iOSIgaGVpZ2h0PSIxMSIgZmlsbD0iI0Y4RjJFNiIvPgogICAgPHJlY3QgeD0iMjQwIiB5PSIxNTAiIHdpZHRoPSI5IiBoZWlnaHQ9IjExIiBmaWxsPSIjRjhGMkU2Ii8+CiAgICA8cmVjdCB4PSIyMjQiIHk9IjE2OCIgd2lkdGg9IjkiIGhlaWdodD0iMTEiIGZpbGw9IiNGOEYyRTYiLz4KICAgIDxyZWN0IHg9IjI0MCIgeT0iMTY4IiB3aWR0aD0iOSIgaGVpZ2h0PSIxMSIgZmlsbD0iI0Y4RjJFNiIvPgogICAgPHJlY3QgeD0iMjY0IiB5PSIxNTAiIHdpZHRoPSI5IiBoZWlnaHQ9IjExIiBmaWxsPSIjRjhGMkU2Ii8+CiAgICA8cmVjdCB4PSIyODAiIHk9IjE1MCIgd2lkdGg9IjkiIGhlaWdodD0iMTEiIGZpbGw9IiNGOEYyRTYiLz4KICAgIDxyZWN0IHg9IjI2NCIgeT0iMTY4IiB3aWR0aD0iOSIgaGVpZ2h0PSIxMSIgZmlsbD0iI0Y4RjJFNiIvPgogICAgPHJlY3QgeD0iMjgwIiB5PSIxNjgiIHdpZHRoPSI5IiBoZWlnaHQ9IjExIiBmaWxsPSIjRjhGMkU2Ii8+CiAgICA8cmVjdCB4PSIyNjQiIHk9IjE4NiIgd2lkdGg9IjkiIGhlaWdodD0iMTEiIGZpbGw9IiNGOEYyRTYiLz4KICAgIDxyZWN0IHg9IjI4MCIgeT0iMTg2IiB3aWR0aD0iOSIgaGVpZ2h0PSIxMSIgZmlsbD0iI0Y4RjJFNiIvPgoKICAgIDxwYXRoIGQ9Ik0xNjggMjcwIEwxNjggMjA2IEwyMjIgMTYyIEwyNzYgMjA2IEwyNzYgMjcwIFoiIGZpbGw9IiM2Qjc0NDUiLz4KICAgIDxwYXRoIGQ9Ik0yMjIgMTYyIEwyMjIgMjA2IEwxNjggMjA2IFoiIGZpbGw9IiM1MTU5MkYiLz4KICAgIDxwYXRoIGQ9Ik0yMjIgMTYyIEwyMjIgMjA2IEwyNzYgMjA2IFoiIGZpbGw9IiM3RDg4NTIiLz4KICAgIDxjaXJjbGUgY3g9IjIyMiIgY3k9IjE4NCIgcj0iOSIgZmlsbD0iI0Y4RjJFNiIvPgogICAgPHJlY3QgeD0iMjE5IiB5PSIxODAiIHdpZHRoPSIyLjQiIGhlaWdodD0iOCIgZmlsbD0iIzUxNTkyRiIvPgogICAgPHJlY3QgeD0iMjE2LjUiIHk9IjE4My41IiB3aWR0aD0iMTEiIGhlaWdodD0iMi40IiBmaWxsPSIjNTE1OTJGIi8+CiAgICA8cmVjdCB4PSIyMDAiIHk9IjIzMiIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjM4IiBmaWxsPSIjMkIyNzI0Ii8+CiAgICA8cmVjdCB4PSIyMDYiIHk9IjI0MCIgd2lkdGg9IjEzIiBoZWlnaHQ9IjE0IiBmaWxsPSIjRjhGMkU2Ii8+CiAgICA8cmVjdCB4PSIyMjUiIHk9IjI0MCIgd2lkdGg9IjEzIiBoZWlnaHQ9IjE0IiBmaWxsPSIjRjhGMkU2Ii8+CgogICAgPGcgc3Ryb2tlPSIjMkIyNzI0IiBzdHJva2Utd2lkdGg9IjgiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICAgIDxwYXRoIGQ9Ik0yOTIgMjQ0IEwzMDggMjA0IEwzMjYgMTc0Ii8+CiAgICA8L2c+CiAgICA8Y2lyY2xlIGN4PSIyOTIiIGN5PSIyNDQiIHI9IjgiIGZpbGw9IiMyQjI3MjQiLz4KICAgIDxwYXRoIGQ9Ik0zMjYgMTc0IEwzMzggMTUwIEwzNjIgMTQ2IEwzNTIgMTcyIFoiIGZpbGw9IiMyQjI3MjQiLz4KCiAgICA8cmVjdCB4PSIxMjIiIHk9IjI4MiIgd2lkdGg9IjIzNiIgaGVpZ2h0PSIzOCIgZmlsbD0iI0Y4RjJFNiIvPgogICAgPHBhdGggZD0iTTEyMiAzMDAgUTE4MCAyODggMjQwIDI5OCBRMzAwIDMwOCAzNTggMjk2IEwzNTggMzIwIEwxMjIgMzIwIFoiIGZpbGw9IiMyQjI3MjQiLz4KICA8L2c+CgogIDxjaXJjbGUgY3g9IjI0MCIgY3k9IjIxMCIgcj0iMTIyIiBmaWxsPSJub25lIiBzdHJva2U9IiMyQjI3MjQiIHN0cm9rZS13aWR0aD0iMyIvPgoKICAgICAgICA8L3N2Zz4K" alt="Eurolatina" style="width:48px;height:44px;object-fit:contain;flex-shrink:0;">
+        <div class="brand-text">EUROLATINA<span style="color:var(--acero)">Ingeniería &amp; Construcción Ltda.</span></div>
+      </div>
+      <div class="footer-nav">
+        <a href="#nosotros">Nosotros</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EUROLATINA INGENIERÍA &amp; CONSTRUCCIÓN LTDA. — NIT 397612029</span>
+      <span>Santa Cruz de la Sierra, Bolivia</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/59167210906" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.85.5 3.58 1.36 5.07L2 22l5.2-1.36a9.9 9.9 0 0 0 4.84 1.24c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.78 14.1c-.24.68-1.41 1.3-1.94 1.36-.5.06-1.13.09-1.82-.11-.42-.12-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.93-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36.19 0 .38 0 .54.01.18.01.41-.07.64.49.24.58.81 2 .88 2.15.07.15.12.33.02.53-.1.2-.15.32-.3.5-.15.18-.31.4-.45.54-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.48.13.65-.05.18-.18.74-.86.94-1.16.2-.3.4-.25.66-.15.27.1 1.7.8 1.99.95.29.14.48.21.55.33.07.12.07.68-.17 1.36z"/></svg>
+</a>
+
+</body>
+</html>
